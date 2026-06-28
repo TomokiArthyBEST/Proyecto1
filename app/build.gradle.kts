@@ -36,6 +36,15 @@ android {
 }
 
 dependencies {
+    // --- Dependencias de Room ---
+    val roomVersion = "2.6.1"
+    implementation("androidx.room:room-runtime:$roomVersion")
+    implementation("androidx.room:room-ktx:$roomVersion")
+
+    // Usamos el procesador nativo que NO requiere plugins externos
+    annotationProcessor("androidx.room:room-compiler:$roomVersion")
+
+    // --- Librerías Base de Android ---
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
@@ -44,10 +53,4 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
-
-    // Dependencias de Room (SQLite para Android)
-    val room_version = "2.6.1"
-    implementation("androidx.room:room-runtime:$room_version")
-    implementation("androidx.room:room-ktx:$room_version")
-    annotationProcessor("androidx.room:room-compiler:$room_version")
 }
